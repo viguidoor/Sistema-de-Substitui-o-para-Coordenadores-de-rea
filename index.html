@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Substituições Automáticas - PCA</title>
+
+  <meta name="author" content="Victor Gabriel da Silva Soares">
+
+  <link rel="icon" href="./jwicon.png">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <h1>Substituições Automáticas - PCA</h1>
+    <p>O pedagogo escolhe um ou mais professores faltantes e o sistema indica o PCA disponível para substituir.</p>
+  </header>
+
+  <main>
+    <section class="grid">
+      <div class="card col-4 no-print">
+        <h2>1. Dados da falta</h2>
+
+        <div class="row">
+          <div class="s-6">
+            <label>Data</label>
+            <input type="date" id="data" />
+          </div>
+          <div class="s-6">
+            <label>Dia da semana</label>
+            <select id="dia" onchange="atualizarResumoProfessor()">
+              <option>Segunda</option>
+              <option>Terça</option>
+              <option>Quarta</option>
+              <option>Quinta</option>
+              <option>Sexta</option>
+            </select>
+          </div>
+          <div class="s-12">
+            <label>Professor(es) faltante(s)</label>
+            <select id="professor" multiple size="8" onchange="atualizarResumoProfessor()"></select>
+            <p class="mini">Segure <strong>Ctrl</strong> para marcar mais de um professor. No celular, toque nos nomes desejados.</p>
+          </div>
+          <div class="s-12">
+            <label>Observação geral</label>
+            <textarea id="obs" placeholder="Ex.: retirar material com a equipe pedagógica"></textarea>
+          </div>
+        </div>
+
+        <div class="btns">
+          <button class="primary" onclick="gerar()">Gerar substituições</button>
+          <button class="secondary" onclick="limparResultado()">Limpar</button>
+        </div>
+
+        <h3>PCAs cadastrados</h3>
+        <div class="chips" id="chipsPCA"></div>
+
+        <p class="mini">
+          Regra usada: o sistema só indica substituto quando o PCA estiver com <strong>PCA</strong> no horário. Horários com <strong>HA</strong>, <strong>X</strong>, vazio ou <strong>PCA</strong> do professor faltante não geram substituição.
+        </p>
+      </div>
+
+      <div class="card col-8">
+        <h2>2. Aulas do professor selecionado</h2>
+        <div id="resumoProfessor" class="mini">Selecione o professor e o dia.</div>
+      </div>
+
+      <div class="card col-12">
+        <h2>3. Consultar horário de cada professor</h2>
+        <div class="row no-print">
+          <div class="s-6">
+            <label>Professor</label>
+            <select id="professorHorario" onchange="renderHorarioProfessor()"></select>
+          </div>
+        </div>
+        <div id="horarioProfessorContainer" class="table-wrap"></div>
+      </div>
+
+      <div class="card col-12">
+        <h2>4. Resultado das substituições</h2>
+        <div id="resultadoContainer" class="resultado-vazio">
+          Nenhuma substituição gerada.
+        </div>
+
+        <div class="btns no-print">
+          <button class="primary" onclick="copiarTabela()">Copiar tabela</button>
+          <button class="secondary" onclick="exportarCSV()">Baixar CSV</button>
+          <button class="secondary" onclick="window.print()">Imprimir</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer">
+      Colégio Estadual Júlia Wanderley - Escola de Educação em Tempo Integral<br>
+      Sistema desenvolvido por Victor Gabriel da Silva Soares
+    </p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
